@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link {
+            margin: 0 10px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #0d6efd;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link.active::after,
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .profile-img {
+            max-width: 400px;
+            height: auto;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Section */
+        .progress {
+            height: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-item {
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #212529;
+            color: white;
+            padding: 30px 0;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+            }
+            
+            .profile-img {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#beranda">Portofolio Saya</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portofolio">Portofolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Halo, Saya <span class="text-primary">SULAEMAN</span></h1>
+                    <p class="lead mb-4">Seorang Web Developer & UI/UX Designer yang bersemangat menciptakan pengalaman digital yang menarik dan fungsional.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#portofolio" class="btn btn-primary btn-lg">Lihat Portofolio</a>
+                        <a href="#kontak" class="btn btn-outline-primary btn-lg">Hubungi Saya</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="Foto 1.jpeg" alt="Profile Picture" class="img-fluid rounded-circle profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-4">
+                    <img src="Foto 2.jpeg" alt="About Me" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-7">
+                    <h2 class="mb-4">Tentang Saya</h2>
+                    <p class="lead">Saya adalah seorang mahasiswa yang baru berkecimpung di bidang pengembangan web dan desain UI/UX.</p>
+                    <p>Saya Mahasiswa Komputerisasi Akuntansi STMIK IKMI Kota Cirebon . Saat ini bekerja di UPT Puskesmas Kalijaga Permai Kota Cirebon, saya mencoba mengembagkan bisnis saya agar menjadi lebih besar untuk menciptakan solusi digital yang inovatif dan user-friendly.</p>
+                    <p>Saya percaya bahwa kombinasi antara desain yang menarik dan kode yang bersih adalah kunci untuk menciptakan pengalaman pengguna yang luar biasa.</p>
+                    
+                    <h3 class="mt-5 mb-4">Keahlian Saya</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-code-slash text-primary me-2"></i>
+                                <h5 class="mb-0">Frontend Development</h5>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-palette text-primary me-2"></i>
+                                <h5 class="mb-0">UI/UX Design</h5>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">85%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-phone text-primary me-2"></i>
+                                <h5 class="mb-0">Responsive Design</h5>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">95%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-server text-primary me-2"></i>
+                                <h5 class="mb-0">Backend Development</h5>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portofolio">
+        <div class="container">
+            <h2 class="text-center mb-5">Portofolio Saya</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="text-center mb-5">
+                <button class="btn btn-outline-primary active me-2 mb-2" data-filter="all">Semua</button>
+                <button class="btn btn-outline-primary me-2 mb-2" data-filter="web">Web Development</button>
+                <button class="btn btn-outline-primary me-2 mb-2" data-filter="ui">UI/UX Design</button>
+                <button class="btn btn-outline-primary me-2 mb-2" data-filter="mobile">Mobile App</button>
+            </div>
+            
+            <!-- Portfolio Items -->
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-4 portfolio-item" data-category="web">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (104).png" class="card-img-top" alt="Project 1">
+                        <div class="card-body">
+                            <h5 class="card-title">E-Commerce Platform</h5>
+                            <p class="card-text">Pengembangan platform e-commerce lengkap dengan sistem pembayaran terintegrasi dan manajemen inventaris.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">HTML</span>
+                                    <span class="badge bg-primary me-1">CSS</span>
+                                    <span class="badge bg-primary">JavaScript</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="col-md-4 portfolio-item" data-category="ui">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (105).png" class="card-img-top" alt="Project 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Mobile Banking App Design</h5>
+                            <p class="card-text">Desain UI/UX untuk aplikasi mobile banking dengan fokus pada kemudahan penggunaan dan keamanan.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">Figma</span>
+                                    <span class="badge bg-primary me-1">UI Design</span>
+                                    <span class="badge bg-primary">UX Research</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="col-md-4 portfolio-item" data-category="mobile">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (106).png" class="card-img-top" alt="Project 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Fitness Tracker App</h5>
+                            <p class="card-text">Aplikasi mobile untuk melacak aktivitas fitness dengan integrasi wearable devices dan analitik data.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">React Native</span>
+                                    <span class="badge bg-primary me-1">Firebase</span>
+                                    <span class="badge bg-primary">API</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="col-md-4 portfolio-item" data-category="web">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (107).png" class="card-img-top" alt="Project 4">
+                        <div class="card-body">
+                            <h5 class="card-title">Learning Management System</h5>
+                            <p class="card-text">Platform pembelajaran online dengan fitur kelas virtual, tugas, dan sistem penilaian otomatis.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">PHP</span>
+                                    <span class="badge bg-primary me-1">MySQL</span>
+                                    <span class="badge bg-primary">Bootstrap</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="col-md-4 portfolio-item" data-category="ui">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (108).png" class="card-img-top" alt="Project 5">
+                        <div class="card-body">
+                            <h5 class="card-title">Dashboard Analytics</h5>
+                            <p class="card-text">Desain dashboard analitik data yang kompleks dengan visualisasi data interaktif dan intuitif.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">Sketch</span>
+                                    <span class="badge bg-primary me-1">Principle</span>
+                                    <span class="badge bg-primary">Data Viz</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="col-md-4 portfolio-item" data-category="mobile">
+                    <div class="card h-100 shadow-sm">
+                        <img src="Screenshot (109).png" class="card-img-top" alt="Project 6">
+                        <div class="card-body">
+                            <h5 class="card-title">Food Delivery App</h5>
+                            <p class="card-text">Aplikasi pengiriman makanan dengan fitur pelacakan real-time, pembayaran digital, dan sistem rating.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-1">Flutter</span>
+                                    <span class="badge bg-primary me-1">Node.js</span>
+                                    <span class="badge bg-primary">MongoDB</span>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Hubungi Saya</h2>
+            
+            <div class="row">
+                <div class="col-lg-5 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h4 class="mb-4">Informasi Kontak</h4>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-primary text-white rounded-circle me-3">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Alamat</h5>
+                                    <p class="mb-0">Jl. Asem Gede Kalijaga, Harjamukti, Kota Cirebon</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-primary text-white rounded-circle me-3">
+                                    <i class="bi bi-telephone"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Telepon</h5>
+                                    <p class="mb-0">+62 896 0195 3585</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-primary text-white rounded-circle me-3">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Email</h5>
+                                    <p class="mb-0">uslekalijaga@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="icon-box bg-primary text-white rounded-circle me-3">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Jam Kerja</h5>
+                                    <p class="mb-0">Senin - Jumat: 09:00 - 17:00 WIB</p>
+                                </div>
+                            </div>
+                            
+                            <h5 class="mb-3">Media Sosial</h5>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="social-icon bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h4 class="mb-4">Kirim Pesan</h4>
+                            
+                            <form id="contactForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subjek</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Pesan</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                                </div>
+                            </form>
+                            
+                            <div class="alert alert-success mt-4 d-none" id="successMessage">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                Pesan Anda telah berhasil dikirim. Saya akan segera menghubungi Anda kembali!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+             <div class="mt-5">
+                <h4 class="mb-4">Lokasi Saya</h4>
+                <div class="ratio ratio-16x9">
+                <iframe src="https://maps.google.com/maps?width=600&height=400&hl=en&q=kota%20cirebon&t=&z=14&ie=UTF8&iwloc=B&output=embed">
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Portofolio Saya. Hak Cipta Dilindungi.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Active navigation link based on scroll position
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Portfolio filter functionality
+            const filterButtons = document.querySelectorAll('[data-filter]');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Filter items
+                    const filter = button.getAttribute('data-filter');
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Contact form functionality
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show success message
+                successMessage.classList.remove('d-none');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.add('d-none');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
